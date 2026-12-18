@@ -55,6 +55,14 @@ export default function BlogListingPage() {
             ))}
           </div>
         </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          '@context': 'https://schema.org', '@type': 'CollectionPage',
+          url: 'https://www.matabekhjeddah.com/blog', inLanguage: 'ar',
+          mainEntity: { '@type': 'ItemList', itemListElement: allPosts.map((entry, index) => ({
+            '@type': 'ListItem', position: index + 1, name: entry.title,
+            url: 'https://www.matabekhjeddah.com/blog/' + entry.slug
+          })) }
+        }).replace(/</g, '\\u003c') }} />
       </section>
     </div>
   );
