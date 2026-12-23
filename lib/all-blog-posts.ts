@@ -1,6 +1,7 @@
 import type { BlogPost } from './blog-data';
 import { blogPosts as legacyBlogPosts } from './blog-data';
 import { importedArticles } from './imported-articles';
+import { decemberBlogPosts } from './december-blog-posts';
 
 const importedBlogPosts: BlogPost[] = importedArticles.map((article) => ({
   id: article.id,
@@ -18,5 +19,5 @@ const importedBlogPosts: BlogPost[] = importedArticles.map((article) => ({
 
 const refreshedLegacyPosts: BlogPost[] = legacyBlogPosts;
 
-export const blogPosts: BlogPost[] = [...importedBlogPosts, ...refreshedLegacyPosts];
+export const blogPosts: BlogPost[] = [...decemberBlogPosts, ...importedBlogPosts, ...refreshedLegacyPosts];
 export const getBlogPost = (slug: string) => blogPosts.find((post) => post.slug === slug);

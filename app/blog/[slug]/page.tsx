@@ -17,12 +17,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? post.coverImage
     : `https://www.matabekhjeddah.com${post.coverImage}`;
   return {
-    title: `${post.title} | مدونة معلم مطابخ جدة`,
+    title: post.seoTitle ?? `${post.title} | مدونة معلم مطابخ جدة`,
     description: post.excerpt,
     keywords: post.tags,
     alternates: { canonical: `https://www.matabekhjeddah.com/blog/${post.slug}` },
-    openGraph: { title: post.title, description: post.excerpt, images: [{ url: imageUrl, width: 1200, height: 675, alt: post.title }], type: 'article', publishedTime: post.date, authors: [post.author] },
-    twitter: { card: 'summary_large_image', title: post.title, description: post.excerpt, images: [imageUrl] },
+    openGraph: { title: post.seoTitle ?? post.title, description: post.excerpt, images: [{ url: imageUrl, width: 1200, height: 675, alt: post.title }], type: 'article', publishedTime: post.date, authors: [post.author] },
+    twitter: { card: 'summary_large_image', title: post.seoTitle ?? post.title, description: post.excerpt, images: [imageUrl] },
   };
 }
 

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default function BlogListingPage() {
-  const allPosts = [...seoArticles, ...blogPosts];
+  const allPosts = [...seoArticles, ...blogPosts].sort((first, second) => second.date.localeCompare(first.date));
   return (
     <div className="min-h-screen bg-stone-50" dir="rtl">
       <section className="relative pt-32 pb-20 bg-stone-900 text-white overflow-hidden">
